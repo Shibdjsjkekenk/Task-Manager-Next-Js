@@ -4,12 +4,14 @@ import Task from "@/models/Task";
 
 export async function GET(
   req: Request,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> } 
 ) {
   try {
     await connectDB();
 
-    const task = await Task.findById(params.id);
+    const { id } = await context.params; 
+
+    const task = await Task.findById(id);
 
     return NextResponse.json({ success: true, task });
 
